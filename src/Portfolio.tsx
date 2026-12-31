@@ -40,12 +40,35 @@ type Project = {
   blurb: string;
   details: string;
   stack: string[];
-  tag: "AI" | "Full-Stack" | "Vision" | "Security";
+  tag: Exclude<Filter, "All">;
   links?: { label: string; href: string }[];
   accent: string; // gradient for placeholder
 };
 
 const projects: Project[] = [
+  {
+    name: "MCP Shared Workspace",
+    period: "Nov – Dec 2026 · Open source · MIT license",
+    blurb:
+      "Pick up a coding task in a new AI chat or hand it off to a trusted teammate in the same hosted workspace.",
+    details:
+      "This FastMCP server offers 18 tools. Twelve manage shared UTF-8 files, check file hashes with SHA-256 before applying patches, and save checkpoints and handoff notes. Six optional tools run approved Python commands, tests and builds, start or stop console apps, and read logs in an offline Wasmtime/WASI guest with read-only project files.",
+    stack: ["Python", "FastMCP", "Wasmtime", "WASI"],
+    tag: "AI",
+    links: [{ label: "GitHub", href: "https://github.com/LAXMINARAYAN24/mcp-shared-workspace" }],
+    accent: "from-indigo-800 via-blue-700 to-teal-600",
+  },
+  {
+    name: "LANShare",
+    period: "Desktop app · Windows & Linux",
+    blurb:
+      "Share files and folders with multiple computers on the same network, even without internet access.",
+    details:
+      "LANShare finds senders on the network over UDP. On PCs, both users compare a six-digit code before the sender approves the transfer. TLS encrypts the connection, and SHA-256 checks let downloads resume from the last verified 4 MiB chunk. Phones on the same Wi-Fi can scan a QR code to exchange files in a browser.",
+    stack: ["Python", "CustomTkinter", "TCP/UDP", "TLS"],
+    tag: "Networking",
+    accent: "from-teal-800 via-emerald-700 to-cyan-700",
+  },
   {
     name: "Migration Risk Analytics",
     period: "Aug – Sep 2026",
@@ -183,7 +206,7 @@ const skills = {
   ],
 };
 
-const filters = ["All", "AI", "Full-Stack", "Vision", "Security"] as const;
+const filters = ["All", "AI", "Full-Stack", "Vision", "Security", "Networking"] as const;
 type Filter = (typeof filters)[number];
 
 type TimelineEntry = {
