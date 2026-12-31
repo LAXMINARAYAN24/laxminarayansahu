@@ -115,6 +115,9 @@ export function NeuralBackground() {
     const EDGE_SPEED = 0.012; // same for fade-in and fade-out
     const keyOf = (i: number, j: number) => i * 4096 + j;
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let running = !document.hidden;
+
     const draw = () => {
       // Bright neural palette — vivid blue + orange that read well on both themes.
       const BLUE = "59, 130, 246"; // #3b82f6
@@ -270,8 +273,16 @@ export function NeuralBackground() {
         return true;
       });
 
-      raf = requestAnimationFrame(draw);
+      if (running && !reduceMotion) raf = requestAnimationFrame(draw);
     };
+
+    // Pause the loop while the tab is hidden (saves battery); draw once if reduced motion.
+    const onVisibility = () => {
+      running = !document.hidden;
+      cancelAnimationFrame(raf);
+      if (running && !reduceMotion) raf = requestAnimationFrame(draw);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
 
     resize();
     draw();
@@ -286,6 +297,7 @@ export function NeuralBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisibility);
       ro.disconnect();
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
