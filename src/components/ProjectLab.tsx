@@ -163,6 +163,13 @@ export function ProjectLab({ project, filter, choose, changeFilter }: LabProps) 
           <div className="project-overview" key={project.name}>
             <h3 aria-live="polite">{project.name}</h3>
             <p>{project.blurb}</p>
+            <div className="project-context">
+              <span className="project-period">{project.period}</span>
+              <details>
+                <summary>Project overview</summary>
+                <p>{project.details}</p>
+              </details>
+            </div>
             <ProjectFlow project={project} />
             <TechStack items={project.stack} />
           </div>

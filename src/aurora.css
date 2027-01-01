@@ -1958,3 +1958,19 @@ button:disabled {
   animation: tool-flow 20s linear infinite !important;
   animation-play-state: running !important;
 }
+
+.project-context {
+  margin-top:14px;
+  font-size:14px;
+  color:var(--muted-foreground);
+}
+.project-period {
+  display:inline-block;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:4px 10px;
+  font-size:12px;
+}
+.project-context details {margin-top:12px;}
+.project-context summary {cursor:pointer;color:var(--primary);font-weight:550;width:fit-content;}
+.project-context details p {line-height:1.65;margin-top:8px;}
