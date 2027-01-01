@@ -10,11 +10,11 @@ export type Affiliation = {
   href?: string;
 };
 
-export const affiliations: Affiliation[] = [
+const affiliations: Affiliation[] = [
   {
     name: "NIT Karnataka",
     role: "B.Tech, Information Technology",
-    period: "Aug 2023 – 2027",
+    period: "Aug 2023 – May 2027 (expected)",
     logo: nitkLogo,
     href: "https://www.nitk.ac.in/",
   },
@@ -26,9 +26,9 @@ export const affiliations: Affiliation[] = [
     href: "https://www.iitj.ac.in/",
   },
   {
-    name: "Sprit Lab",
-    role: "",
-    period: "2026",
+    name: "SPriT Lab",
+    role: "Security, Privacy & Trust",
+    period: "Summer 2026",
     logo: spritLogo,
     href: "https://www.linkedin.com/company/sprit-lab/",
   },
