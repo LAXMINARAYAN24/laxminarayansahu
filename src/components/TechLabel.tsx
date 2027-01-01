@@ -6,6 +6,7 @@ import {
   BrainCircuit,
   Braces,
   ChartNoAxesCombined,
+  Cloud,
   Database,
   DatabaseZap,
   FileCheck2,
@@ -71,6 +72,12 @@ const marks: Record<string, string> = {
 };
 
 const concepts: Record<string, LucideIcon> = {
+  "Problem-Solving": BrainCircuit,
+  "Analytical Skills": ChartNoAxesCombined,
+  Communication: MessageSquareText,
+  AWS: Cloud,
+  OpenAI: BrainCircuit,
+  LangChain: Workflow,
   SQL: Database,
   RAG: TextSearch,
   "Hybrid Retrieval": GitMerge,

@@ -45,6 +45,8 @@ const skills = {
   "AI & Retrieval": [
     "RAG",
     "Ollama",
+    "LangChain",
+    "OpenAI",
     "Hybrid Retrieval",
     "BM25",
     "Neural Reranking",
@@ -84,6 +86,7 @@ const skills = {
     "Linux",
     "PowerShell",
     "Tailscale",
+    "AWS",
   ],
   "Computer Vision & Foundations": [
     "OpenCV",
@@ -94,6 +97,7 @@ const skills = {
     "OOP",
     "DBMS",
   ],
+  "Professional Skills": ["Problem-Solving", "Analytical Skills", "Communication"],
 };
 
 type TimelineEntry = {
